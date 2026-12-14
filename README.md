@@ -101,6 +101,7 @@ http://localhost:5173
 ```text
 TECH_PATH/
 │
+├── brochures/              # PDF brochures and learning guides
 ├── public/
 ├── src/
 │   ├── components/
