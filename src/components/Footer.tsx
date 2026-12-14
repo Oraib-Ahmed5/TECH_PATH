@@ -28,13 +28,6 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-[#94A3B8]/80 leading-relaxed">
               {uiTranslations.footer.note[lang]}
             </p>
-            <Link
-              to="/qr-codes"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#22D3EE] hover:underline pt-1"
-            >
-              <QrCode className="w-3.5 h-3.5" />
-              <span>{uiTranslations.nav.qrCodes[lang]}</span>
-            </Link>
           </div>
 
           {/* Specializations Links */}
@@ -58,6 +51,7 @@ export const Footer: React.FC = () => {
 
         <div className="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#94A3B8]">
           <p>{uiTranslations.footer.rights[lang]}</p>
+          <p className="text-[#F8FAFC]/90 font-medium">Prepared by Oraib Al-Musaideen</p>
           <p>© {new Date().getFullYear()} TECH PATH</p>
         </div>
       </div>

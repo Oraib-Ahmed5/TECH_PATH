@@ -19,6 +19,8 @@ import { useLearningJourney } from '../context/LearningJourneyContext';
 import { uiTranslations } from '../data/translations';
 import { IconMapper } from '../components/IconMapper';
 import { CourseCard } from '../components/CourseCard';
+import { VisualRoadmap } from '../components/VisualRoadmap';
+import { getTutorialsBySlug } from '../data/tutorialsData';
 
 export const SpecializationPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -220,6 +222,13 @@ export const SpecializationPage: React.FC = () => {
             </button>
           </div>
 
+          {/* Visual Connected-Node Roadmap */}
+          <VisualRoadmap
+            stages={spec.roadmap}
+            accentColor={spec.accentColor}
+            lang={lang}
+          />
+
           {/* Visual Stepper Timeline */}
           {!showAllStages && (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -354,6 +363,50 @@ export const SpecializationPage: React.FC = () => {
             );
           })}
         </section>
+
+        {/* VIDEO TUTORIALS FOR THIS FIELD */}
+        {(() => {
+          const videos = getTutorialsBySlug(spec.slug);
+          if (videos.length === 0) return null;
+          return (
+            <section className="space-y-6">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#F8FAFC]">
+                {lang === 'en' ? 'Video Tutorials' : 'شروحات الفيديو'}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {videos.map((vid) => (
+                  <div
+                    key={vid.id}
+                    className="glass-card rounded-2xl overflow-hidden flex flex-col"
+                  >
+                    <div className="aspect-video bg-black">
+                      <iframe
+                        src={`https://www.youtube.com/embed/${vid.youtubeId}`}
+                        title={vid.title[lang]}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-5 space-y-2">
+                      <div className="flex items-center justify-between text-xs text-[#22D3EE] font-semibold">
+                        <span>{vid.level}</span>
+                        <span>{vid.duration}</span>
+                      </div>
+                      <h3 className="font-display font-bold text-lg text-[#F8FAFC]">
+                        {vid.title[lang]}
+                      </h3>
+                      <p className="text-sm text-[#94A3B8]">
+                        {vid.description[lang]}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          );
+        })()}
 
         {/* G. FREE LEARNING RESOURCES */}
         <section className="space-y-6">

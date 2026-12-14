@@ -4,6 +4,7 @@ import { LearningJourneyProvider } from './context/LearningJourneyContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { MascotAssistant } from './components/MascotAssistant';
 import { HomePage } from './pages/HomePage';
 import { SpecializationPage } from './pages/SpecializationPage';
 import { QrCodesPage } from './pages/QrCodesPage';
@@ -14,6 +15,10 @@ import { DictionaryPage } from './pages/DictionaryPage';
 import { ChallengesPage } from './pages/ChallengesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { CareerCenterPage } from './pages/CareerCenterPage';
+import { TutorialsPage } from './pages/TutorialsPage';
+import { CertificationsPage } from './pages/CertificationsPage';
+import { StartHerePage } from './pages/StartHerePage';
+import { CvBuilderPage } from './pages/CvBuilderPage';
 
 export function App() {
   return (
@@ -33,12 +38,17 @@ export function App() {
                 <Route path="/challenges" element={<ChallengesPage />} />
                 <Route path="/projects" element={<ProjectsPage />} />
                 <Route path="/career-center" element={<CareerCenterPage />} />
+                <Route path="/tutorials" element={<TutorialsPage />} />
+                <Route path="/certifications" element={<CertificationsPage />} />
+                <Route path="/start-here" element={<StartHerePage />} />
+                <Route path="/cv-builder" element={<CvBuilderPage />} />
                 <Route path="/:slug" element={<SpecializationPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>
             <Footer />
             <BackToTop />
+            <MascotAssistant />
           </div>
         </BrowserRouter>
       </LearningJourneyProvider>

@@ -27,10 +27,15 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { label: uiTranslations.nav.home[lang], action: () => { setMobileOpen(false); navigate('/'); } },
     { label: uiTranslations.nav.fields[lang], action: () => handleAnchorClick('fields') },
+    { label: lang === 'en' ? 'Tutorials' : 'فيديوهات', action: () => { setMobileOpen(false); navigate('/tutorials'); } },
     { label: uiTranslations.nav.resources[lang], action: () => handleAnchorClick('resources') },
   ];
 
   const toolLinks = [
+    { to: '/start-here', label: { en: 'Start Here (30-Day Guide)', ar: 'من أين أبدأ؟ (خطة 30 يوماً)' } },
+    { to: '/cv-builder', label: { en: 'Tech CV Builder', ar: 'مولّد السيرة الذاتية' } },
+    { to: '/certifications', label: { en: 'Certifications & Courses', ar: 'الشهادات والدورات' } },
+    { to: '/tutorials', label: { en: 'Video Tutorials', ar: 'شروحات الفيديو' } },
     { to: '/quiz', label: { en: 'Career Discovery Quiz', ar: 'اختبار اكتشاف المسار' } },
     { to: '/journey', label: { en: 'My Learning Journey', ar: 'رحلتي التعليمية' } },
     { to: '/compare', label: { en: 'Compare Fields', ar: 'مقارنة التخصصات' } },
@@ -118,13 +123,6 @@ export const Navbar: React.FC = () => {
               )}
             </div>
 
-            <Link
-              to="/qr-codes"
-              className="px-3 py-2 rounded-lg text-sm font-medium text-[#22D3EE] hover:bg-[#22D3EE]/10 transition-colors flex items-center gap-1.5"
-            >
-              <QrCode className="w-4 h-4" />
-              <span>{uiTranslations.nav.qrCodes[lang]}</span>
-            </Link>
           </nav>
 
           {/* Language Switcher & Mobile Toggle */}
@@ -174,14 +172,6 @@ export const Navbar: React.FC = () => {
               {tl.label[lang]}
             </Link>
           ))}
-          <Link
-            to="/qr-codes"
-            onClick={() => setMobileOpen(false)}
-            className="w-full text-start px-3 py-2.5 rounded-lg text-sm font-medium text-[#22D3EE] hover:bg-[#22D3EE]/10 transition-colors flex items-center gap-2"
-          >
-            <QrCode className="w-4 h-4" />
-            <span>{uiTranslations.nav.qrCodes[lang]}</span>
-          </Link>
         </div>
       )}
     </header>

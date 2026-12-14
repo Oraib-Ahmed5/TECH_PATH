@@ -10,6 +10,11 @@ import {
   Database,
   Code2,
   Sparkles,
+  Wand2,
+  GitBranch,
+  BrainCircuit,
+  Layers,
+  Blocks,
   type LucideProps,
 } from 'lucide-react';
 
@@ -24,6 +29,11 @@ const iconMap: Record<string, React.ComponentType<LucideProps>> = {
   Database,
   Code2,
   Sparkles,
+  Wand2,
+  GitBranch,
+  BrainCircuit,
+  Layers,
+  Blocks,
 };
 
 export const IconMapper: React.FC<{ name: string; className?: string; style?: React.CSSProperties }> = ({
